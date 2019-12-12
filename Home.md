@@ -10,3 +10,8 @@ Follow this tutorial: http://wiki.ros.org/camera_calibration. You don’t need t
 ## Image Processing
 
 The image processing node will also apply the camera calibration to straighten the image. Run ROS_NAMESPACE="camera name" rosrun image_proc image_proc. The wiki article is here: http://wiki.ros.org/image_proc?distro=kinetic. If you run rostopic list you will see that image_proc also generates a bunch of other nodes, link image_mono, image_rect, and image_rect_color. rect stands for rectified. image_mono is an uncalibrated black and white output, image_rect is a calibrated black and white output, and image_rect_color is a calibrated color output.
+
+## Using the launch files
+The camera.launch file is used to link the USB camera to ROS; make sure to change the parameters according to your camera and to specify the device argument while launching.
+The follow_line_with_pid.launch launches the pid_control.py and the follow_line_step_pid.py file. The objective here is to detect the centroid of the green sticky note and give a turtlebot control commands to track the same.
+
